@@ -1,6 +1,6 @@
 Once you have [created a vis object](Creating-a-Vis) you almost certainly want to use it to visualize some data, and luckily that's what vis objects do best :clap:
 
-Before rendering data, we need to get some data. The easiest way to do this is with the elasticsearch client, which is registered in the kibana module as `es`. Once we acquire the `es` service, we can fire off a search request, passing the vis objects aggs property as the aggs of our request.
+Before rendering data, we need to get some data. The easiest way to do this is with the elasticsearch client, which is registered in the kibana module as `es`. Once we acquire the `es` service, we can fire off a search request, passing in the aggs from the vis.
 
 ```js
 require('modules').get('kibana')
@@ -20,7 +20,7 @@ require('modules').get('kibana')
               query: 'something witty'
             }
           },
-          aggs: vis.aggs
+          aggs: vis.aggs.toDsl()
         }
       })
       .then(function (resp) {
@@ -32,5 +32,10 @@ require('modules').get('kibana')
 })
 ```
 
+And that's it! :tada:
 
-And that's it!
+---
+
+***Next:*** Try fiddling with a visualization in a simple kibana sandbox app - https://github.com/spalger/wiki-example-app
+
+Have fun!

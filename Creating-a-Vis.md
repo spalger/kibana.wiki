@@ -42,7 +42,8 @@ var aggs = [
     type: 'date_histogram',
     schema: 'segment',
     params: {
-      field: '@timestamp'
+      field: '@timestamp',
+      interval: 'd'
     }
   }
 ]
