@@ -3,7 +3,7 @@ To show how creating a visualization works we will be creating this visualizatio
 ![line chart - average bytes over time](http://i.imgur.com/V4cxLLf.png)
 
 ## pick a visType
-Just like in the visualize app, the first step to creating a vis is picking a visType. We can either [create a custom visType](https://github.com/spalger/kibana/wiki/Creating-a-VisType) or use one in the visTypes registry.
+Just like in the visualize app, the first step to creating a vis is picking a visType. We can either [create a custom visType](Creating-a-VisType) or use one in the visTypes registry.
 
 To get one from the registry we require the visTypes registry as a private module and reference the visType by it's `name`.
 
@@ -80,8 +80,8 @@ So, building a vis isn't easy enough for you? If you would like to simplify buil
  2. copy it's state from the "debug" section of the spy panel
    ![copy vis state](http://i.imgur.com/pa3O50w.png)
  3. Use the vis state as the second argument to the `Vis` constructor.
- 4. :moneybag: profit :moneybag: :ship: 
+ 4. :moneybag: profit :moneybag: :ship:
 
 ---
 
-***Next:*** [Render your vis object](https://github.com/spalger/kibana/wiki/Render-a-Vis) with the visualize directive
+***Next:*** [Render your vis object](Render-a-Vis) with the visualize directive

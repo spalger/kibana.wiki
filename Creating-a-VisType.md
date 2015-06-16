@@ -61,7 +61,7 @@ The `simpleHistoVisType` can now be used to create `Vis` objects, but only by de
 ```js
 require('registry/vis_types')
 .register(function SimpleHistoVisTypeProvider(Private) {
-  
+
   // require the VislibVisType class
   var VislibVisType = Private(require('components/vislib_vis_type/VislibVisType'));
 
@@ -75,4 +75,4 @@ require('registry/vis_types')
 
 ---
 
-***Next:*** Check out [Creating a Vis](https://github.com/spalger/kibana/wiki/Creating-a-Vis) to actually use the new visType
+***Next:*** Check out [Creating a Vis](Creating-a-Vis) to actually use the new visType

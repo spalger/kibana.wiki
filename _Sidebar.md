@@ -1,2 +1,2 @@
- - [Creating a VisType](https://github.com/spalger/kibana/wiki/Creating-a-VisType)
- - [Vis-related Components](https://github.com/spalger/kibana/wiki/Vis-related-Components)
+ - [Creating a VisType](Creating-a-VisType)
+ - [Vis-related Components](Vis-related-Components)
