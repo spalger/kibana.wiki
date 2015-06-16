@@ -56,7 +56,7 @@ var simpleHistoVisType = new VislibVisType({
 
 ## register the visType?
 
-The `simpleHistoVisType` can now be used to create `Vis` objects, but only by developers who know it exists. In order to make it available to the visualize editor and users of the visualize app we need to add it to the vis_types registry. In order to do this, wrap up the creation of the visType in a private module and pass it into the registry like so:
+The `simpleHistoVisType` can now be used to create `Vis` objects, but only by developers who know it exists. In order to make it available to the visualize editor and users of the visualize app we need to add it to the visTypes registry. In order to do this, wrap up the creation of the visType in a private module and pass it into the registry like so:
 
 ```js
 require('registry/vis_types')
