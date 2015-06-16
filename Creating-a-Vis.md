@@ -76,7 +76,7 @@ var vis = new Vis(indexPattern, {
 
 ## there has to be an easier way
 
-So, building a vis isn't easy enough for you? If you would like to simplify building a vis, or want to start from one of your saved visualizations
+If you would like to simplify building a vis, or want to start from one of your saved visualizations
  1. load a visualization in visualize
  2. copy it's state from the "debug" section of the spy panel
    ![copy vis state](http://i.imgur.com/pa3O50w.png)
