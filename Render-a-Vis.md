@@ -6,7 +6,7 @@ The courier is available within the kibana angular module, and once you include 
 
 ```
 /**
- * Excerpt taken from https://github.com/spalger/vis-walk-through-example/blob/master/index.js
+ * Excerpt taken from https://github.com/spalger/vis-walk-through-example/blob/master/vis-example-controller.js
  */
 
 // build our vis
