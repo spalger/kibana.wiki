@@ -4,7 +4,7 @@ Before we can render data we need to get data, and the preferred way to do that 
 
 The courier is available within the kibana angular module, and once you include it in your controller a searchSource will give you the search results you need to render your vis:
 
-```
+```js
 /**
  * Excerpt taken from https://github.com/spalger/vis-walk-through-example/blob/master/vis-example-controller.js
  */
