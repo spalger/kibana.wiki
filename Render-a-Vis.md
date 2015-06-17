@@ -4,76 +4,59 @@ Before we can render data we need to get data, and the preferred way to do that 
 
 The courier is available within the kibana angular module, and once you include it in your controller a searchSource will give you the search results you need to render your vis:
 
-
-```js
+```
 /**
- * See https://github.com/spalger/vis-walk-through-example/blob/master/index.js for more context
+ * Excerpt taken from https://github.com/spalger/vis-walk-through-example/blob/master/index.js
  */
-require('modules')
-.get('kibana')
-.controller('VisWalkThroughController', function (Private, $scope, $route, timefilter, courier) {
-  var self = this;
 
-  // read the indexPattern from the route
-  self.indexPattern = $route.current.locals.indexPattern;
-
-  // build our vis
-  var visTypes = Private(require('registry/vis_types'));
-  var Vis = Private(require('components/vis/Vis'));
-  self.visType = visTypes.byName.line;
-  self.vis = new Vis(self.indexPattern, {
-    type: self.visType,
-    aggs:  [
-      {
-        type: 'avg',
-        schema: 'metric',
-        params: {
-          field: 'bytes'
-        }
-      },
-      {
-        type: 'date_histogram',
-        schema: 'segment',
-        params: {
-          field: '@timestamp'
-        }
+// build our vis
+var visTypes = Private(require('registry/vis_types'));
+var Vis = Private(require('components/vis/Vis'));
+self.visType = visTypes.byName.line;
+self.vis = new Vis(self.indexPattern, {
+  type: self.visType,
+  aggs:  [
+    {
+      type: 'avg',
+      schema: 'metric',
+      params: {
+        field: 'bytes'
       }
-    ]
-  });
+    },
+    {
+      type: 'date_histogram',
+      schema: 'segment',
+      params: {
+        field: '@timestamp',
+        interval: 'auto'
+      }
+    }
+  ]
+});
 
-  // build our searchSource
-  self.searchSource = new courier.SearchSource()
-  .set('index', self.indexPattern)
-  .set('size', 0)
-  .set('aggs', function () {
-    // rather than pass in the dsl when creating the
-    // searchSource, we pass a function that will be called
-    // per request to create the dsl. This way, we can change things
-    // based on the environment in which we a exectuing the query
-    return self.vis.aggs.toDsl();
-  });
+// build our searchSource
+self.searchSource = new courier.SearchSource()
+.set('index', self.indexPattern)
+.set('size', 0)
+.set('aggs', function () {
+  // rather than pass in the dsl when creating the
+  // searchSource, we pass a function that will be called
+  // per request to create the dsl. This way, we can change things
+  // based on the environment in which we a exectuing the query
 
-  // handle when the searchsource gets a response, set it on the controller
-  self.searchSource
-  .onResults(function (resp) {
-    self.error = null;
-    self.resp = resp;
-  });
+  self.vis.requesting(); // see https://github.com/elastic/kibana/issues/4264
+  return self.vis.aggs.toDsl();
+});
 
-  // also handle request failures
-  self.searchSource.onError(function (err) {
-    self.error = err.message;
-    self.resp = null;
-  });
+// handle when the searchsource gets a response, set it on the controller
+self.searchSource
+.onResults(function (resp) {
+  self.error = null;
+  self.resp = resp;
+});
 
-  // enable the time filter
-  timefilter.enabled = true;
+// ...
 
-  // tell the searchsource to update when the timefilter changes
-  $scope.$listen(timefilter, 'fetch', function () {
-    searchSource.fetch();
-  });
-})
 ```
 
 And that's it! :tada:
