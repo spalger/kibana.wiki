@@ -63,6 +63,6 @@ And that's it! :tada:
 
 ---
 
-***Next:*** Try fiddling with a visualization in a simple kibana sandbox app https://github.com/spalger/vis-walk-through-example
+***Next:*** Try fiddling with a visualization in a simple kibana sandbox app which you can install in kibana! — https://github.com/spalger/vis-walk-through-example
 
 Have fun!
