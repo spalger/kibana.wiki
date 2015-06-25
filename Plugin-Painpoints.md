@@ -1,3 +1,5 @@
  - [ ] Wait for searchSources to be ready before starting the courier
  - [ ] bower_components and require.js config
  - [ ] custom vis types
+ - [ ] identifying directive use without directive being required?
+ - [ ] ownership of bower_components, require.config
