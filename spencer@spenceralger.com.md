@@ -4,5 +4,9 @@
  - [Creating a Vis](Creating-a-Vis)
  - [Render a Vis](Render-a-Vis)
 
-### Reference
+---
+
+### reference
  - [Vis-related Components](Vis-related-Components)
+
+---
